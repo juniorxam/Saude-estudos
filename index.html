@@ -13,7 +13,10 @@
     <div class="side-label">SEU ESPAÇO</div>
     <a class="nav-link active" href="#inicio"><span>⌂</span> Visão geral</a>
     <a class="nav-link" href="#materias"><span>▤</span> Conteúdo programático</a>
-    <a class="nav-link" href="#materias" data-filter="done"><span>✓</span> Tópicos concluídos</a>
+    <a class="nav-link" href="#questoes"><span>✎</span> Questões</a>
+    <a class="nav-link" href="#videoaulas"><span>▷</span> Videoaulas</a>
+    <a class="nav-link" href="#desempenho"><span>◷</span> Desempenho</a>
+    <a class="nav-link" href="#fontes"><span>↗</span> Fontes oficiais</a>
     <div class="side-card"><div class="side-icon">✦</div><b>Um passo por vez</b><p>Marque os assuntos estudados e acompanhe sua evolução.</p></div>
     <div class="sidebar-foot">Seu progresso fica salvo neste dispositivo.</div>
   </aside>
@@ -27,6 +30,10 @@
     </section>
     <section class="progress-panel"><div class="progress-copy"><div><h2>Seu progresso geral</h2><p id="progress-label">Você está começando sua trilha.</p></div><b id="progress-value">0%</b></div><div class="progress-track"><div id="progress-bar"></div></div></section>
     <section class="content-section" id="materias"><div class="section-head"><div><div class="eyebrow">PLANO DE ESTUDOS</div><h2>Conteúdo programático</h2><p>Marque os tópicos conforme avançar nos estudos.</p></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar matéria ou tópico" /></label></div><div class="toolbar"><div id="subject-tabs" class="subject-tabs"></div><span id="result-count" class="result-count"></span></div><div id="subjects" class="subject-list"></div><div id="empty-state" class="empty" hidden>Nenhum tópico encontrado. Tente outro termo.</div></section>
+    <section class="learning-section" id="questoes"><div class="section-head"><div><div class="eyebrow">PRATIQUE E REVISE</div><h2>Questões comentadas</h2><p>Responda, confira o gabarito e leia a justificativa.</p></div><div class="quiz-score" id="quiz-summary">0 respondidas · 0% de acerto</div></div><div class="quiz-toolbar"><select id="quiz-subject" aria-label="Filtrar questões por matéria"><option value="Todas">Todas as matérias</option></select><button id="next-question" class="primary-button">Sortear questão</button></div><div id="question-card" class="question-card"></div></section>
+    <section class="learning-section" id="videoaulas"><div class="eyebrow">AULAS PARA COMPLEMENTAR A LEITURA</div><h2>Videoaulas</h2><p class="section-intro">Use as aulas para entender o tema e volte à lei seca para fixar a redação vigente.</p><div id="video-grid" class="video-grid"></div></section>
+    <section class="learning-section" id="desempenho"><div class="eyebrow">ACOMPANHAMENTO</div><h2>Seu desempenho</h2><p class="section-intro">O painel considera questões respondidas neste navegador.</p><div class="performance-cards" id="performance-cards"></div><div class="performance-table" id="performance-table"></div></section>
+    <section class="learning-section" id="fontes"><div class="eyebrow">ESTUDE COM REFERÊNCIAS CONFIÁVEIS</div><h2>Fontes oficiais e materiais-base</h2><p class="section-intro">Confira sempre o texto consolidado e as alterações mais recentes antes de memorizar artigos.</p><div id="source-list" class="source-list"></div></section>
     <footer>TRILHA SUS <span>•</span> SUA PREPARAÇÃO, NO SEU RITMO</footer>
   </main>
   <script src="app.js"></script>
