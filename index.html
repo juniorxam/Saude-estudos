@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102c43" />
+  <title>Trilha SUS | Portal de Estudos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#inicio"><span class="brand-mark">TS</span><span><b>Trilha SUS</b><small>PORTAL DE ESTUDOS</small></span></a>
+    <div class="side-label">SEU ESPAÇO</div>
+    <a class="nav-link active" href="#inicio"><span>⌂</span> Visão geral</a>
+    <a class="nav-link" href="#materias"><span>▤</span> Conteúdo programático</a>
+    <a class="nav-link" href="#materias" data-filter="done"><span>✓</span> Tópicos concluídos</a>
+    <div class="side-card"><div class="side-icon">✦</div><b>Um passo por vez</b><p>Marque os assuntos estudados e acompanhe sua evolução.</p></div>
+    <div class="sidebar-foot">Seu progresso fica salvo neste dispositivo.</div>
+  </aside>
+  <main id="inicio">
+    <header class="topbar"><div class="mobile-brand">Trilha <b>SUS</b></div><div class="top-spacer"></div><span class="today" id="today"></span><div class="avatar">E</div></header>
+    <section class="welcome"><div><div class="eyebrow">SUA JORNADA COMEÇA AQUI</div><h1>Olá! Vamos estudar?</h1><p>Organize sua preparação e acompanhe cada tópico do conteúdo programático.</p></div><div class="welcome-art"><span>✦</span><i></i><b>FOCO<br/>NO SEU<br/>OBJETIVO</b></div></section>
+    <section class="stats" aria-label="Resumo do progresso">
+      <article class="stat-card"><div class="stat-icon blue">▤</div><div><span>TÓPICOS NO EDITAL</span><strong id="total-count">0</strong></div></article>
+      <article class="stat-card"><div class="stat-icon green">✓</div><div><span>CONCLUÍDOS</span><strong id="done-count">0</strong></div></article>
+      <article class="stat-card"><div class="stat-icon gold">◷</div><div><span>SEU PROGRESSO</span><strong id="percent-count">0%</strong></div></article>
+    </section>
+    <section class="progress-panel"><div class="progress-copy"><div><h2>Seu progresso geral</h2><p id="progress-label">Você está começando sua trilha.</p></div><b id="progress-value">0%</b></div><div class="progress-track"><div id="progress-bar"></div></div></section>
+    <section class="content-section" id="materias"><div class="section-head"><div><div class="eyebrow">PLANO DE ESTUDOS</div><h2>Conteúdo programático</h2><p>Marque os tópicos conforme avançar nos estudos.</p></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar matéria ou tópico" /></label></div><div class="toolbar"><div id="subject-tabs" class="subject-tabs"></div><span id="result-count" class="result-count"></span></div><div id="subjects" class="subject-list"></div><div id="empty-state" class="empty" hidden>Nenhum tópico encontrado. Tente outro termo.</div></section>
+    <footer>TRILHA SUS <span>•</span> SUA PREPARAÇÃO, NO SEU RITMO</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
