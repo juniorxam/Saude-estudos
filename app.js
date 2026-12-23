@@ -93,6 +93,7 @@ const questions=[
 const attemptKey='trilha-sus-quiz-v1';
 let attempts=JSON.parse(localStorage.getItem(attemptKey)||'[]');
 let activeQuestion=null;
+let mockRun=null;
 const videos=[
 {s:'Legislação Federal do SUS',title:'Lei 8.080/1990 — aula focada no concurso SES/TO',provider:'Bruna Siqueira',url:'https://www.youtube.com/watch?v=GRR_QqC-5HI',note:'Aula direcionada à legislação do SUS e à prova SES/TO.'},
 {s:'Legislação Federal do SUS',title:'Lei 8.142/1990 — participação e controle social',provider:'Aprimore Preparatório',url:'https://www.youtube.com/watch?v=IdGv9hV4P0s',note:'Conselhos, conferências e transferências intergovernamentais.'},
@@ -137,8 +138,16 @@ function paintPerformance(){
 function initLearning(){
  const filter=document.getElementById('quiz-subject');syllabus.forEach(s=>filter.insertAdjacentHTML('beforeend',`<option>${escHtml(s.name)}</option>`));filter.onchange=()=>{activeQuestion=null;paintQuestion()};
  document.getElementById('next-question').onclick=()=>{const pool=questions.filter(x=>filter.value==='Todas'||x.s===filter.value);const fresh=pool.filter(x=>!attempts.some(a=>a.id===questions.indexOf(x)));activeQuestion=(fresh.length?fresh:pool)[Math.floor(Math.random()*(fresh.length?fresh.length:pool.length))];paintQuestion()};
+ document.getElementById('start-mock').onclick=()=>{let pool=questions.filter(x=>filter.value==='Todas'||x.s===filter.value);pool=pool.slice().sort(()=>Math.random()-.5);mockRun={items:pool.slice(0,Math.min(Number(document.getElementById('mock-size').value),pool.length)),index:0,correct:0,answers:[]};renderMock()};
  document.getElementById('video-grid').innerHTML=videos.map(v=>`<article class="video-card"><div class="video-play">▷</div><div class="video-copy"><small>${escHtml(v.s)}</small><h3>${escHtml(v.title)}</h3><p>${escHtml(v.note)}</p><a href="${v.url}" target="_blank" rel="noopener noreferrer">${escHtml(v.provider)} · Abrir ↗</a></div></article>`).join('');
  document.getElementById('source-list').innerHTML=sources.map(v=>`<a class="source-card" href="${v[2]}" target="_blank" rel="noopener noreferrer"><span class="source-symbol">§</span><span><b>${escHtml(v[0])}</b><small>${escHtml(v[1])}</small><em>${escHtml(v[3])}</em></span><strong>↗</strong></a>`).join('');
  paintQuestion();paintPerformance();
+}
+function renderMock(){
+ const area=document.getElementById('mock-area');if(!mockRun||!area)return;
+ if(mockRun.index>=mockRun.items.length){const pct=Math.round(mockRun.correct/mockRun.items.length*100);area.innerHTML=`<div class="mock-result"><div class="eyebrow">SIMULADO FINALIZADO</div><h3>${mockRun.correct} de ${mockRun.items.length} corretas</h3><p>Aproveitamento: <b>${pct}%</b>. ${pct>=80?'Ótimo resultado. Continue revisando os pontos fracos.':'Revise os temas das questões erradas e tente novamente.'}</p><div class="mock-errors">${mockRun.answers.filter(a=>!a.correct).map(a=>`<p><b>${escHtml(a.topic)}:</b> ${escHtml(a.explanation)}</p>`).join('')||'<p>Você acertou todas as questões deste simulado.</p>'}</div><button class="primary-button" id="restart-mock">Novo simulado</button></div>`;document.getElementById('restart-mock').onclick=()=>{mockRun=null;area.innerHTML=''};paintPerformance();return}
+ const q=mockRun.items[mockRun.index];
+ area.innerHTML=`<article class="mock-question"><div class="mock-progress">Questão ${mockRun.index+1} de ${mockRun.items.length}<span>${mockRun.correct} acertos</span></div><div class="question-meta"><span>${escHtml(q.s)}</span><span>${escHtml(q.t)}</span></div><h3>${escHtml(q.q)}</h3><div class="answer-options">${q.o.map((o,i)=>`<button class="answer-option" data-mock-answer="${i}"><span class="option-letter">${String.fromCharCode(65+i)}</span>${escHtml(o)}</button>`).join('')}</div><div id="mock-feedback"></div></article>`;
+ area.querySelectorAll('[data-mock-answer]').forEach(btn=>btn.onclick=()=>{const answer=Number(btn.dataset.mockAnswer),ok=answer===q.a;mockRun.correct+=ok?1:0;mockRun.answers.push({topic:q.t,correct:ok,explanation:q.e});const id=questions.indexOf(q);if(!attempts.some(a=>a.id===id)){attempts.push({id,subject:q.s,correct:ok,answer,at:Date.now()});localStorage.setItem(attemptKey,JSON.stringify(attempts))}area.querySelectorAll('[data-mock-answer]').forEach(b=>b.disabled=true);btn.classList.add(ok?'right-answer':'wrong-answer');if(!ok)area.querySelectorAll('[data-mock-answer]')[q.a].classList.add('right-answer');const f=document.getElementById('mock-feedback');f.className=`feedback ${ok?'correct':'incorrect'}`;f.innerHTML=`<b>${ok?'Correta!':'Atenção.'}</b> ${escHtml(q.e)}<br><button class="primary-button mock-next" id="mock-next">${mockRun.index===mockRun.items.length-1?'Ver resultado':'Próxima questão'}</button>`;document.getElementById('mock-next').onclick=()=>{mockRun.index++;renderMock()};paintPerformance()});
 }
 initLearning();
